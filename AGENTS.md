@@ -27,8 +27,11 @@ milestones' views and commands land one milestone at a time.
 ## Commands
 
 - `uv sync`: set up a fresh checkout.
-- `make check`: ruff check, ruff format check, ty, pytest. Run it before every
-  push. CI runs the same, plus a packaging check. Both run pytest in parallel,
+- `make check`: ruff check, ruff format check, ty, pytest. Run it once on the
+  finished change, before its pull request is marked ready; an earlier commit
+  needs only the related tests and linters, and a change to docs or
+  instructions only needs neither, unless a check reads those files. CI runs
+  the same, plus a packaging check. Both run pytest in parallel,
   one process per core and five at most, so a test shares nothing with another:
   no fixed port, path or order.
 - `uv run pytest tests/test_cli.py -q`: one file, for the loop while working.
@@ -65,8 +68,8 @@ milestones `v0.1` to `v0.5` from `docs/spec.md` §12. Keep it current:
   user-visible effect. PRs are squash-merged, so the title is the commit
   release-please reads.
 - CI runs what `make check` runs, on Linux with Python 3.11 and 3.15, plus a
-  packaging check; macOS is checked by running `make check` there before
-  every push. Change the matrix in `[repokit.ci]` in `.agents/repokit.toml`,
+  packaging check; macOS is checked by running `make check` there on the
+  finished change. Change the matrix in `[repokit.ci]` in `.agents/repokit.toml`,
   and keep it small: a job needs a reason there.
 - `master` only merges once **CI passed** is green; don't bypass it (no
   `gh pr merge --admin`).
@@ -211,7 +214,11 @@ the code site and in the doc that carries the rule.
   squash-merge here.
 - **Release branch:** same as the integration branch.
 - **Gate:** the command AGENTS.md's *Commands* section gives for running
-  every check. It passes before every unit commit and push.
+  every check. It runs when this file says checks run. Where nothing here
+  says, it passes once on the finished change, before the pull request is
+  marked ready; each earlier unit commit needs the tests related to it and the
+  linters; and a change to docs or instructions only needs neither, unless a
+  check reads those files.
 - **Gate budget:** 6 minutes. A change that pushes the gate past it makes its
   tests cheaper first.
 - **Risky changes:** stored data, job handling, anything that could interrupt
