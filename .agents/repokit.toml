@@ -64,4 +64,4 @@ name = "check"
 system = "macos"
 versions = ["3.12"]
 where = "local"
-reason = "file watching behaves differently on macOS (#63, #65); the maintainer runs it before every push"
+reason = "file watching behaves differently on macOS (#63, #65); the maintainer runs it on each finished change"
